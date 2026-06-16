@@ -155,6 +155,90 @@ const slides = [
     ),
   },
   {
+    eyebrow: "Sistema Visual",
+    title: "Paleta Bosque & Tierra",
+    description: (
+      <div className="space-y-4">
+        <p className="text-xl text-gray-400 font-semibold leading-relaxed">
+          Propuesta cromática orgánica que evoca naturaleza, alimentación saludable y calma:
+        </p>
+        <ul className="list-disc pl-6 space-y-2 text-base text-gray-400 font-medium">
+          <li>
+            <strong className="text-gray-900">Crema de Lino (#FAF9F5):</strong> Fondo cálido principal. Reduce drásticamente la fatiga visual frente al blanco puro.
+          </li>
+          <li>
+            <strong className="text-gray-900">Cacao Espresso (#2A1B0E):</strong> Reemplaza al negro puro para textos, brindando una lectura de aspecto orgánico y premium.
+          </li>
+          <li>
+            <strong className="text-gray-900">Pino Silvestre (#2C5E43):</strong> Verde bosque de acento principal. Señaliza botones interactivos clave.
+          </li>
+          <li>
+            <strong className="text-gray-900">Hoja de Otoño (#A86D43):</strong> Marrón arcilla secundario para resaltar notificaciones y alertas.
+          </li>
+        </ul>
+      </div>
+    ),
+    content: (
+      <PhoneFrame>
+        <MockApp initialEntry="/" />
+      </PhoneFrame>
+    ),
+  },
+  {
+    eyebrow: "Sistema Visual",
+    title: "Tipografía y Lectura",
+    description: (
+      <div className="space-y-4">
+        <p className="text-xl text-gray-400 font-semibold leading-relaxed">
+          Diseño tipográfico optimizado para el contexto dinámico y rápido de la cocina:
+        </p>
+        <ul className="list-disc pl-6 space-y-2 text-base text-gray-400 font-medium">
+          <li>
+            <strong className="text-gray-900">Familia Inter (Sans-Serif):</strong> Tipografía neutra elegida por su alta claridad de lectura en pantallas pequeñas de dispositivos móviles.
+          </li>
+          <li>
+            <strong className="text-gray-900">Jerarquía Visual de Títulos:</strong> Tamaño destacado de 28px para títulos de sección frente a 14px de cuerpo de texto para facilitar el escaneo visual rápido.
+          </li>
+          <li>
+            <strong className="text-gray-900">Pesos Estructurados:</strong> Uso de peso semi-negrita para recetas y peso medio para metadata (ej. tiempo, calorías).
+          </li>
+        </ul>
+      </div>
+    ),
+    content: (
+      <PhoneFrame>
+        <MockApp initialEntry="/recetas/1" />
+      </PhoneFrame>
+    ),
+  },
+  {
+    eyebrow: "Sistema Visual",
+    title: "Controles y Margen",
+    description: (
+      <div className="space-y-4">
+        <p className="text-xl text-gray-400 font-semibold leading-relaxed">
+          Decisiones de maquetación móvil orientadas a la usabilidad táctil y accesibilidad física:
+        </p>
+        <ul className="list-disc pl-6 space-y-2 text-base text-gray-400 font-medium">
+          <li>
+            <strong className="text-gray-900">Áreas de Contacto Seguro (44px):</strong> Todos los botones interactivos e íconos (ej. menú inferior, campana) respetan la pauta física de 44x44px.
+          </li>
+          <li>
+            <strong className="text-gray-900">Esquinas Suaves (8px):</strong> El radio de bordes `rounded-[8px]` suaviza las tarjetas de recetas y botones, comunicando amigabilidad.
+          </li>
+          <li>
+            <strong className="text-gray-900">Filtros Deslizables horizontales:</strong> Facilitan el acceso rápido a categorías sin sobrecargar el largo de la pantalla vertical.
+          </li>
+        </ul>
+      </div>
+    ),
+    content: (
+      <PhoneFrame>
+        <MockApp initialEntry="/ingredientes" />
+      </PhoneFrame>
+    ),
+  },
+  {
     title: "Búsqueda de Recetas",
     description: "Explora cientos de recetas con filtros inteligentes y porcentajes de coincidencia.",
     content: (
@@ -246,8 +330,16 @@ export function Presentation() {
     }),
   };
 
+  // Hide body scrollbar when presentation is active
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, []);
+
   return (
-    <div className="min-h-screen bg-[#FDFDFD] flex flex-col font-sans text-gray-900 overflow-hidden">
+    <div className="min-h-screen bg-[#FDFDFD] flex flex-col font-sans text-gray-900 overflow-hidden select-none">
       {/* Header */}
       <header className="p-6 flex justify-between items-center bg-white border-b border-gray-100 z-10 shadow-sm">
         <div className="flex items-center gap-3">
@@ -288,14 +380,14 @@ export function Presentation() {
                 transition={{ delay: 0.2 }}
               >
                 <span className="inline-block px-3 py-1 bg-gray-100 rounded text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-4">
-                  Funcionalidad Principal
+                  {slides[currentSlide].eyebrow || "Funcionalidad Principal"}
                 </span>
                 <h2 className="text-6xl md:text-7xl font-black text-gray-900 leading-[0.95] tracking-tighter mb-6">
                   {slides[currentSlide].title}
                 </h2>
-                <p className="text-2xl text-gray-400 font-medium leading-relaxed max-w-lg">
+                <div className="text-xl text-gray-400 font-medium leading-relaxed max-w-lg space-y-4">
                   {slides[currentSlide].description}
-                </p>
+                </div>
               </motion.div>
             </div>
 
@@ -360,12 +452,28 @@ export function Presentation() {
       </footer>
       
       <style>{`
+        /* Hide global scrollbars */
+        html, body {
+          overflow: hidden !important;
+          height: 100% !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+
         .hide-scrollbar::-webkit-scrollbar {
           display: none;
         }
         .hide-scrollbar {
           -ms-overflow-style: none;
           scrollbar-width: none;
+        }
+        /* Hide scrollbars inside the simulated mobile app */
+        .presentation-mock-container *::-webkit-scrollbar {
+          display: none !important;
+        }
+        .presentation-mock-container * {
+          -ms-overflow-style: none !important;
+          scrollbar-width: none !important;
         }
         @media (min-width: 768px) {
           .perspective-1000 {
@@ -374,8 +482,5 @@ export function Presentation() {
         }
       `}</style>
     </div>
-  );
-}
-</div>
   );
 }

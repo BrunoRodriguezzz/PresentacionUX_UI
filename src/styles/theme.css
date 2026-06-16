@@ -2,26 +2,43 @@
 
 :root {
   --font-size: 16px;
-  --background: #FFFFFF;
-  --foreground: #212121;
-  --card: #FFFFFF;
-  --card-foreground: #212121;
-  --popover: #FFFFFF;
-  --popover-foreground: #212121;
-  --primary: #212121;
-  --primary-foreground: #FFFFFF;
-  --secondary: #F5F5F5;
-  --secondary-foreground: #212121;
-  --muted: #E0E0E0;
-  --muted-foreground: #9E9E9E;
-  --accent: #F5F5F5;
-  --accent-foreground: #212121;
-  --destructive: #616161;
-  --destructive-foreground: #FFFFFF;
-  --border: #E0E0E0;
+  
+  /* Paleta Bosque & Tierra */
+  --crema: #FAF9F5;
+  --arena: #F0EDE1;
+  --trigo: #D2DBD0;
+  --cacao: #2A1B0E;
+  --menta-suave: #E2EDE4;
+  --albahaca: #2C5E43;
+  --bosque: #1A3E29;
+  --paprika: #A86D43;
+  --miel: #DCA04C;
+  --ok: #488C64;
+  --advertencia: #DCA04C;
+  --error: #C24F4F;
+  --info: #5A8296;
+
+  /* Mapeo a las variables del sistema */
+  --background: var(--crema);
+  --foreground: var(--cacao);
+  --card: var(--crema);
+  --card-foreground: var(--cacao);
+  --popover: var(--crema);
+  --popover-foreground: var(--cacao);
+  --primary: var(--albahaca); /* Verde Pino Silvestre para acciones principales */
+  --primary-foreground: var(--crema);
+  --secondary: var(--arena);
+  --secondary-foreground: var(--cacao);
+  --muted: var(--trigo);
+  --muted-foreground: rgba(42, 27, 14, 0.65);
+  --accent: var(--paprika); /* Hoja de otoño */
+  --accent-foreground: var(--crema);
+  --destructive: var(--error);
+  --destructive-foreground: var(--crema);
+  --border: var(--trigo);
   --input: transparent;
-  --input-background: #F5F5F5;
-  --switch-background: #E0E0E0;
+  --input-background: var(--arena);
+  --switch-background: var(--trigo);
   --font-weight-medium: 500;
   --font-weight-normal: 400;
   --font-weight-semibold: 600;
@@ -81,6 +98,20 @@
 }
 
 @theme inline {
+  --color-crema: var(--crema);
+  --color-arena: var(--arena);
+  --color-trigo: var(--trigo);
+  --color-cacao: var(--cacao);
+  --color-mentasuave: var(--menta-suave);
+  --color-albahaca: var(--albahaca);
+  --color-bosque: var(--bosque);
+  --color-paprika: var(--paprika);
+  --color-miel: var(--miel);
+  --color-ok: var(--ok);
+  --color-advertencia: var(--advertencia);
+  --color-error: var(--error);
+  --color-info: var(--info);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -222,4 +253,45 @@
     font-weight: var(--font-weight-normal);
     line-height: 1.5;
   }
+}
+
+/* Custom palette utility overrides for hardcoded values */
+@layer utilities {
+  /* Replace #212121 with Cacao (#3D2B1A) */
+  [class*="bg-[#212121]"] { background-color: var(--cacao) !important; }
+  [class*="text-[#212121]"] { color: var(--cacao) !important; }
+  [class*="border-[#212121]"] { border-color: var(--cacao) !important; }
+  [class*="fill-[#212121]"] { fill: var(--cacao) !important; }
+  [class*="stroke-[#212121]"] { stroke: var(--cacao) !important; }
+  svg[fill="#212121"], *[fill="#212121"] { fill: var(--cacao) !important; }
+  svg[stroke="#212121"], *[stroke="#212121"] { stroke: var(--cacao) !important; }
+
+  /* Replace #FFFFFF / bg-white with Crema (#FFFAF5) */
+  [class*="bg-[#FFFFFF]"] { background-color: var(--crema) !important; }
+  [class*="bg-white"] { background-color: var(--crema) !important; }
+  [class*="text-white"] { color: var(--crema) !important; }
+  [class*="border-white"] { border-color: var(--crema) !important; }
+
+  /* Replace #F5F5F5 with Arena (#F5ECD7) */
+  [class*="bg-[#F5F5F5]"] { background-color: var(--arena) !important; }
+  [class*="text-[#F5F5F5]"] { color: var(--arena) !important; }
+  [class*="border-[#F5F5F5]"] { border-color: var(--arena) !important; }
+
+  /* Replace #E0E0E0 with Trigo (#E8C89A) */
+  [class*="bg-[#E0E0E0]"] { background-color: var(--trigo) !important; }
+  [class*="text-[#E0E0E0]"] { color: var(--trigo) !important; }
+  [class*="border-[#E0E0E0]"] { border-color: var(--trigo) !important; }
+
+  /* Softer Cacao (#2A1B0E at opacity) instead of #616161 (dark gray text/icons) */
+  [class*="bg-[#616161]"] { background-color: rgba(42, 27, 14, 0.75) !important; }
+  [class*="text-[#616161]"] { color: rgba(42, 27, 14, 0.75) !important; }
+  [class*="border-[#616161]"] { border-color: rgba(42, 27, 14, 0.75) !important; }
+
+  /* Muted text: #9E9E9E -> Cacao with 50% opacity */
+  [class*="text-[#9E9E9E]"] { color: rgba(42, 27, 14, 0.5) !important; }
+  [class*="bg-[#9E9E9E]"] { background-color: rgba(42, 27, 14, 0.5) !important; }
+  [class*="border-[#9E9E9E]"] { border-color: rgba(42, 27, 14, 0.5) !important; }
+
+  /* Standalone screen wrapper background: #D0D0D0 -> Arena (#F5ECD7) */
+  [class*="bg-[#D0D0D0]"] { background-color: var(--arena) !important; }
 }
