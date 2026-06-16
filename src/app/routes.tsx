@@ -14,16 +14,10 @@ import { ObjetivoNutricional } from "./screens/perfil/ObjetivoNutricional";
 import { ActividadDeportiva } from "./screens/perfil/ActividadDeportiva";
 import { PersonasEnCasa } from "./screens/perfil/PersonasEnCasa";
 import { RestriccionesPersonales } from "./screens/perfil/RestriccionesPersonales";
-import { REstriccionesFamiliares } from "./screens/perfil/REstriccionesFamiliares";
+import { RestriccionesFamiliares } from "./screens/perfil/RestriccionesFamiliares";
 import { Layout } from "./components/Layout";
 
-import { Presentation } from "./screens/Presentation";
-
 export const router = createBrowserRouter([
-  {
-    path: "/presentacion",
-    Component: Presentation,
-  },
   {
     path: "/",
     Component: Layout,
@@ -44,7 +38,7 @@ export const router = createBrowserRouter([
       { path: "perfil/actividad-deportiva", Component: ActividadDeportiva },
       { path: "perfil/personas-en-casa", Component: PersonasEnCasa },
       { path: "perfil/restricciones-personales", Component: RestriccionesPersonales },
-      { path: "perfil/restricciones-familiares", Component: REstriccionesFamiliares },
+      { path: "perfil/restricciones-familiares", Component: RestriccionesFamiliares },
     ],
   },
 ]);

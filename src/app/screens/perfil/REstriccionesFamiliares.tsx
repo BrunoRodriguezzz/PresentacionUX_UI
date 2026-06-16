@@ -17,7 +17,7 @@ const todasLasRestricciones = [
 
 type Miembro = { id: number; nombre: string; emoji: string; restricciones: string[]; expanded: boolean };
 
-export function REstriccionesFamiliares() {
+export function RestriccionesFamiliares() {
   const navigate = useNavigate();
   const [miembros, setMiembros] = useState<Miembro[]>([
     { id: 1, nombre: "Pareja", emoji: "🧑", restricciones: [], expanded: false },

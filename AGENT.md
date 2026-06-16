@@ -21,3 +21,18 @@ Crear una serie de diapositivas que permitan visualizar y navegar por las pantal
 - [x] Configuración de la ruta `/presentacion` en el enrutador principal.
 - [x] Implementación de `MockApp` para permitir navegación interactiva dentro de las diapositivas.
 - [x] Pulido visual del marco del teléfono y las transiciones.
+- [x] **Refinamiento de transiciones**: Se eliminó `mode="wait"` de `AnimatePresence` para evitar que fallos en la salida de una diapositiva bloqueen la entrada de la siguiente, y se ajustó el layout para mayor robustez.
+
+## Problemas Encontrados y Correcciones
+1. **Error: You cannot render a <Router> inside another <Router>**
+    - *Causa*: Se intentó usar un `MemoryRouter` dentro de `Presentation.tsx` mientras esta pantalla ya estaba dentro del `RouterProvider` principal de la app.
+    - *Solución*: Se modificó `App.tsx` para renderizar `Presentation` de forma independiente cuando la ruta es `/presentacion`, evitando la anidación de contextos de enrutamiento.
+2. **Pantalla en blanco al cambiar de diapositiva**
+    - *Causa*: Posible conflicto con `AnimatePresence` en modo `wait` al desmontar/montar `MemoryRouter`, o colapso de layout por posicionamiento absoluto sin dimensiones claras.
+    - *Solución*: Se cambió a modo de transición paralela y se aseguró que el contenedor principal tenga dimensiones fijas y manejo de overflow.
+3. **Inconsistencia de Nomenclatura**
+    - *Causa*: El archivo `REstriccionesFamiliares.tsx` tenía una 'E' mayúscula inconsistente.
+    - *Solución*: Se renombró el archivo a `RestriccionesFamiliares.tsx` y se actualizaron todas las referencias en el código.
+
+    - *Solución*: Se renombró el archivo a `RestriccionesFamiliares.tsx` y se actualizaron todas las referencias en el código.
+

@@ -12,10 +12,23 @@ import {
   User 
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+import { MemoryRouter, Routes, Route, useLocation, useNavigate } from "react-router";
 import { Home } from "./Home";
 import { Recetas } from "./Recetas";
 import { DetalleReceta } from "./DetalleReceta";
 import { Planificacion } from "./Planificacion";
+import { Ingredientes } from "./Ingredientes";
+import { Perfil } from "./Perfil";
+import { Notificaciones } from "./Notificaciones";
+import { Historial } from "./Historial";
+import { ListaCompras } from "./ListaCompras";
+import { AnadirAPlanificacion } from "./AnadirAPlanificacion";
+import { PesoAltura } from "./perfil/PesoAltura";
+import { ObjetivoNutricional } from "./perfil/ObjetivoNutricional";
+import { ActividadDeportiva } from "./perfil/ActividadDeportiva";
+import { PersonasEnCasa } from "./perfil/PersonasEnCasa";
+import { RestriccionesPersonales } from "./perfil/RestriccionesPersonales";
+import { RestriccionesFamiliares } from "./perfil/RestriccionesFamiliares";
 
 // Simulación de un marco de teléfono móvil más grande
 function PhoneFrame({ children }: { children: React.ReactNode }) {
@@ -34,42 +47,10 @@ function PhoneFrame({ children }: { children: React.ReactNode }) {
   );
 }
 
-function MockApp({ initialEntry }: { initialEntry: string }) {
-  const [currentPath, setCurrentPath] = useState(initialEntry);
-
-  useEffect(() => {
-    setCurrentPath(initialEntry);
-  }, [initialEntry]);
-
-  useEffect(() => {
-    const handleInternalClick = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      const link = target.closest("a");
-      
-      if (link) {
-        e.preventDefault();
-        const href = link.getAttribute("href");
-        if (href) {
-          if (href.startsWith("/") || !href.includes("://")) {
-            setCurrentPath(href);
-          }
-        }
-      }
-    };
-
-    document.addEventListener("click", handleInternalClick, true);
-    return () => document.removeEventListener("click", handleInternalClick, true);
-  }, []);
-
-  const renderScreen = () => {
-    if (currentPath === "/") return <Home />;
-    if (currentPath === "/recetas" || currentPath.includes("buscar")) return <Recetas />;
-    if (currentPath === "/planificacion") return <Planificacion />;
-    if (currentPath === "/ingredientes") return <div className="p-8 text-center mt-20 font-bold text-gray-400">Pantalla de Ingredientes</div>;
-    if (currentPath === "/perfil") return <div className="p-8 text-center mt-20 font-bold text-gray-400">Pantalla de Perfil</div>;
-    if (currentPath.includes("/recetas/")) return <DetalleReceta />;
-    return <Home />;
-  };
+function MockAppContent() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const currentPath = location.pathname;
 
   return (
     <div className="presentation-mock-container h-full flex flex-col bg-white overflow-hidden">
@@ -88,7 +69,25 @@ function MockApp({ initialEntry }: { initialEntry: string }) {
 
       {/* Main Content */}
       <div className="flex-1 overflow-auto bg-white relative">
-        {renderScreen()}
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/recetas" element={<Recetas />} />
+          <Route path="/recetas/:id" element={<DetalleReceta />} />
+          <Route path="/recetas/:id/anadir-planificacion" element={<AnadirAPlanificacion />} />
+          <Route path="/planificacion" element={<Planificacion />} />
+          <Route path="/ingredientes" element={<Ingredientes />} />
+          <Route path="/perfil" element={<Perfil />} />
+          <Route path="/notificaciones" element={<Notificaciones />} />
+          <Route path="/historial" element={<Historial />} />
+          <Route path="/lista-compras" element={<ListaCompras />} />
+          <Route path="/perfil/peso-altura" element={<PesoAltura />} />
+          <Route path="/perfil/objetivo-nutricional" element={<ObjetivoNutricional />} />
+          <Route path="/perfil/actividad-deportiva" element={<ActividadDeportiva />} />
+          <Route path="/perfil/personas-en-casa" element={<PersonasEnCasa />} />
+          <Route path="/perfil/restricciones-personales" element={<RestriccionesPersonales />} />
+          <Route path="/perfil/restricciones-familiares" element={<RestriccionesFamiliares />} />
+          <Route path="*" element={<Home />} />
+        </Routes>
       </div>
 
       {/* Tab Bar */}
@@ -97,24 +96,35 @@ function MockApp({ initialEntry }: { initialEntry: string }) {
           {[
             { path: "/", label: "Home", Icon: HomeIcon },
             { path: "/recetas", label: "Recetas", Icon: Book },
-            { path: "/ingredientes", label: "Ingre.", Icon: ShoppingBasket },
-            { path: "/planificacion", label: "Plan.", Icon: Calendar },
+            { path: "/ingredientes", label: "Ingredientes", Icon: ShoppingBasket },
+            { path: "/planificacion", label: "Planificar", Icon: Calendar },
             { path: "/perfil", label: "Perfil", Icon: User },
-          ].map(({ path, label, Icon }) => (
-            <button
-              key={path}
-              onClick={() => setCurrentPath(path)}
-              className={`flex flex-col items-center justify-center gap-[4px] min-w-[60px] h-[56px] transition-colors ${
-                currentPath === path ? "text-[#212121]" : "text-[#9E9E9E]"
-              }`}
-            >
-              <Icon className="w-[22px] h-[22px]" />
-              <span className={`text-[9px] leading-none ${currentPath === path ? "font-bold" : ""}`}>{label}</span>
-            </button>
-          ))}
+          ].map(({ path, label, Icon }) => {
+            const isActive = path === "/" ? currentPath === "/" : currentPath.startsWith(path);
+            return (
+              <button
+                key={path}
+                onClick={() => navigate(path)}
+                className={`flex flex-col items-center justify-center gap-[4px] min-w-[60px] h-[56px] transition-colors ${
+                  isActive ? "text-[#212121]" : "text-[#9E9E9E]"
+                }`}
+              >
+                <Icon className="w-[22px] h-[22px]" />
+                <span className={`text-[9px] leading-none ${isActive ? "font-bold" : ""}`}>{label}</span>
+              </button>
+            );
+          })}
         </div>
       </nav>
     </div>
+  );
+}
+
+function MockApp({ initialEntry }: { initialEntry: string }) {
+  return (
+    <MemoryRouter key={initialEntry} initialEntries={[initialEntry]}>
+      <MockAppContent />
+    </MemoryRouter>
   );
 }
 
@@ -154,11 +164,11 @@ const slides = [
     ),
   },
   {
-    title: "Ficha Detallada",
-    description: "Información nutricional clara, tiempo de preparación y pasos detallados.",
+    title: "Gestión de Ingredientes",
+    description: "Añade ingredientes mediante voz, fotos de tickets o escaneo de códigos de barras.",
     content: (
       <PhoneFrame>
-        <MockApp initialEntry="/recetas/1" />
+        <MockApp initialEntry="/ingredientes" />
       </PhoneFrame>
     ),
   },
@@ -171,7 +181,26 @@ const slides = [
       </PhoneFrame>
     ),
   },
+  {
+    title: "Perfil y Objetivos",
+    description: "Personaliza tu experiencia configurando tus metas nutricionales y restricciones.",
+    content: (
+      <PhoneFrame>
+        <MockApp initialEntry="/perfil" />
+      </PhoneFrame>
+    ),
+  },
+  {
+    title: "Notificaciones",
+    description: "Mantente al día con recordatorios de comidas y alertas de ingredientes por vencer.",
+    content: (
+      <PhoneFrame>
+        <MockApp initialEntry="/notificaciones" />
+      </PhoneFrame>
+    ),
+  },
 ];
+
 
 export function Presentation() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -236,8 +265,8 @@ export function Presentation() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col md:flex-row p-12 gap-12 items-center justify-center relative max-w-7xl mx-auto w-full">
-        <AnimatePresence initial={false} custom={direction} mode="wait">
+      <main className="flex-1 flex items-center justify-center relative max-w-7xl mx-auto w-full overflow-hidden">
+        <AnimatePresence initial={false} custom={direction}>
           <motion.div
             key={currentSlide}
             custom={direction}
@@ -247,9 +276,9 @@ export function Presentation() {
             exit="exit"
             transition={{
               x: { type: "spring", stiffness: 300, damping: 30 },
-              opacity: { duration: 0.3 },
+              opacity: { duration: 0.2 },
             }}
-            className="flex flex-col md:flex-row items-center justify-between gap-16 w-full"
+            className="flex flex-col md:flex-row items-center justify-between gap-16 w-full absolute inset-0 px-12"
           >
             {/* Text Area */}
             <div className="w-full md:w-1/2 space-y-8 text-center md:text-left">
@@ -345,5 +374,8 @@ export function Presentation() {
         }
       `}</style>
     </div>
+  );
+}
+</div>
   );
 }
